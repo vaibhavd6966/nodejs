@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <table border="1px">
+        <tr>
+            <th>Task</th>
+            <th>Status</th>
+            <th>Deadline</th>
+        </tr>
+
+        <% users.forEach(user=> { %>
+            <tr>
+                <td>
+                    <%= user.task %>
+                </td>
+                <td>
+                    <%= user.status %>
+                </td>
+                <td>
+                    <%= user.deadline %>
+                </td>
+                <td>
+                    <form action="/edit/<%= user._id %>" method="get">
+                        <button type="submit">Edit</button>
+                    </form>
+                </td>
+                <td>
+                    <form action="/delete/<%= user._id %>" method="post">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <% }); %>
+    </table>
+</body>
+
+</html>
