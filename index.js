@@ -271,6 +271,65 @@ app.post('/login', async(req, res)=>{
 
 })
 
+
+app.post("/insert", (req, res) => {
+    const { task, status, deadline } = req.body;
+    const ins = new User({ task, status, deadline });
+    ins.save()
+        .then(() => {
+            res.redirect("/read");
+        })
+        .catch((err) => {
+            console.error("Error inserting data:", err);
+            res.status(500).send("Internal Server Error");
+        });
+});
+
+
+app.get("/read", (req, res) => {
+    User.find()
+        .then((users) => {
+            res.render("show", { users });
+        })
+        .catch((err) => {
+            console.error("Error reading data:", err);
+            res.status(500).send("Internal Server Error");
+        });
+});
+
+
+app.get("/edit/:id", async (req, res) => {
+    const { id } = req.params;
+    const user1 = await User.findById(id);
+    res.render("edit", { user1 });
+});
+
+app.post("/update/:id", (req, res) => {
+    const { id } = req.params;
+    const { task, status, deadline } = req.body;
+    User.findByIdAndUpdate(id, { task, status, deadline })
+        .then(() => {
+            res.redirect("/read");
+        })
+        .catch((err) => {
+            console.error("Error updating data:", err);
+            res.status(500).send("Internal Server Error");
+        });
+});
+
+
+
+app.post("/delete/:id", (req, res) => {
+    const { id } = req.params;
+    User.findByIdAndDelete(id)
+        .then(() => {
+            res.redirect("/read");
+        })
+        .catch((err) => {
+            console.error("Error deleting data:", err);
+            res.status(500).send("Internal Server Error");
+        });
+});
 app.listen(3000, () => {
   console.log("Server is running on port 3000");
 });
